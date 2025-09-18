@@ -37,3 +37,41 @@ void sieve(int n,bool primes[]){
 
 return;
 }
+
+//
+int main(){
+    int n;
+    printf("pleasee input a number:");
+
+    if(n<2){
+        printf("None");
+        return 0;
+    }
+
+    bool *primes=(bool*)malloc((n+1)*sizeof(bool));
+    sieve(n,primes);
+
+    for(int p=2;p<=n;p++){
+        if(primes[p]){
+            long long base=3;
+            if(p==3){
+                base=2;
+            }
+        }
+
+        long long result=mod_exp(base,p-1,p);
+
+
+        if(result!=1){
+            printf("Error");
+            free(primes);
+            return 4;
+        }
+
+        printf("%d\n",p);
+    }
+
+    
+    dfree(primes);
+    return 0;
+}
